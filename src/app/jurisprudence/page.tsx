@@ -3,7 +3,21 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
-const victories = [
+// On définit une interface pour que TypeScript comprenne la structure de vos données
+interface Victory {
+  id: number;
+  ref: string;
+  title: string;
+  type: string;
+  date: string;
+  image: string;
+  context: string;
+  outcome: string;
+  size: string;
+  accent: string;
+}
+
+const victories: Victory[] = [
   { 
     id: 1,
     ref: "2026.04", 
@@ -55,7 +69,8 @@ const victories = [
 ];
 
 export default function Jurisprudence() {
-  const [selectedCase, setSelectedCase] = useState(null);
+  // Correction TypeScript : On précise que l'état peut être soit null, soit un objet de type Victory
+  const [selectedCase, setSelectedCase] = useState<Victory | null>(null);
   const [hoveredImage, setHoveredImage] = useState(victories[0].image);
 
   return (
@@ -68,7 +83,7 @@ export default function Jurisprudence() {
             key={hoveredImage}
             initial={{ opacity: 0, scale: 1.1 }}
             animate={{ 
-              opacity: 0.07, // Très subtil pour laisser respirer le titre colossal
+              opacity: 0.07, 
               scale: 1.15,
               transition: { 
                 opacity: { duration: 1.5 },
@@ -81,8 +96,6 @@ export default function Jurisprudence() {
             <Image src={hoveredImage} alt="" fill className="object-cover" priority />
           </motion.div>
         </AnimatePresence>
-        
-        {/* Masque pour la fusion avec le fond ivoire */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#FBFBFB]/0 via-[#FBFBFB]/40 to-[#FBFBFB]" />
       </div>
 
@@ -95,7 +108,6 @@ export default function Jurisprudence() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-20 relative z-10">
         
-        {/* HEADER HAUTE COUTURE */}
         <header className="mb-32 relative">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
@@ -121,7 +133,6 @@ export default function Jurisprudence() {
           </div>
         </header>
 
-        {/* GRID DE CARTES AVEC LOGIQUE HOVER IMAGE */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-l border-slate-200">
           {victories.map((v, i) => (
             <motion.article
@@ -130,10 +141,9 @@ export default function Jurisprudence() {
               whileInView={{ opacity: 1 }}
               transition={{ delay: i * 0.1 }}
               onClick={() => setSelectedCase(v)}
-              onMouseEnter={() => setHoveredImage(v.image)} // Change le fond au survol
+              onMouseEnter={() => setHoveredImage(v.image)}
               className={`${v.size} group relative bg-white/80 backdrop-blur-sm border-r border-b border-slate-200 p-12 hover:bg-[#0F172A] transition-all duration-1000 cursor-pointer flex flex-col justify-between min-h-[500px] overflow-hidden`}
             >
-              {/* Image interne à la carte (Preview) */}
               <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-1000 grayscale scale-110 group-hover:scale-100">
                 <Image src={v.image} alt="" fill className="object-cover" />
               </div>
@@ -167,7 +177,6 @@ export default function Jurisprudence() {
         </div>
       </div>
 
-      {/* MODAL - Inchangé car déjà optimal */}
       <AnimatePresence>
         {selectedCase && (
           <motion.div 
