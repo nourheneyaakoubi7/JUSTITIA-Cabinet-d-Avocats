@@ -8,30 +8,21 @@ export async function POST(req: Request) {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: 'nourhene.yaakoubi.7@gmail.com',
-        pass: 'frbq pioz sifg fesm', // Voir étape 3 ci-dessous
+        user: 'VOTRE_MAIL',
+        pass: 'VOTRE_MOT_DE_PASSE_APPLICATION', 
       },
     });
 
     const mailOptions = {
       from: email,
       to: 'nourhene.yaakoubi.7@gmail.com',
-      subject: `Nouveau Message de ${nomComplet} : ${objet}`,
-      text: `
-        Nom: ${nomComplet}
-        Email: ${email}
-        Téléphone: ${telephone}
-        Objet: ${objet}
-        
-        Message:
-        ${message}
-      `,
+      subject: `[CONSULTATION JURIDIQUE] ${nomComplet} : ${objet}`,
+      text: `Nouveau dossier de contact :\n\nNom: ${nomComplet}\nEmail: ${email}\nTel: ${telephone}\nObjet: ${objet}\n\nMessage:\n${message}`,
     };
 
     await transporter.sendMail(mailOptions);
-
-    return NextResponse.json({ message: "Email envoyé avec succès" }, { status: 200 });
+    return NextResponse.json({ message: "Demande envoyée" }, { status: 200 });
   } catch (error) {
-    return NextResponse.json({ message: "Erreur lors de l'envoi" }, { status: 500 });
+    return NextResponse.json({ message: "Erreur d'envoi" }, { status: 500 });
   }
 }

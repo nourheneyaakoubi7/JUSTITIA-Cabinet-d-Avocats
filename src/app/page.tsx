@@ -1,101 +1,129 @@
 "use client";
-import ZoomAlbum from "../components/ZoomAlbum";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="overflow-x-hidden">
-      {/* 1. HERO SECTION (Zoom Album) */}
-      <section className="h-screen">
-        <ZoomAlbum />
-      </section>
+    <main className="bg-[#FBFBFB] min-h-screen relative overflow-hidden">
+      
+      {/* --- BACKGROUND DESIGN ELEMENTS --- */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute left-[10%] top-0 w-px h-full bg-slate-200 opacity-40" />
+        <div className="absolute left-[50%] top-0 w-px h-full bg-slate-200 opacity-20 hidden md:block" />
+        <span className="absolute top-[20%] -left-20 text-[25vw] font-serif italic opacity-[0.02] select-none">Heritage</span>
+      </div>
 
-      {/* 2. PREVIEW : QUI SOMMES-NOUS (Mobile Friendly) */}
-      <section className="py-20 px-6 md:px-20 bg-white">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-          <div className="w-full md:w-1/2">
-            <h2 className="text-xs uppercase tracking-[0.4em] text-gray-400 mb-4 font-bold">L'Agence</h2>
-            <h3 className="text-3xl md:text-5xl font-serif mb-8 leading-tight">Concevoir l'exceptionnel depuis 2026.</h3>
-            <p className="text-gray-500 font-light leading-relaxed mb-8">
-              Nous croyons que l'architecture est le point de rencontre entre l'art et la fonction. 
-              Chaque projet est une nouvelle page blanche où nous écrivons votre histoire.
+      {/* HERO SECTION */}
+      <section className="relative min-h-screen flex items-center px-6 md:px-20 pt-20">
+        
+        {/* PHOTO ANIMÉE EN ARRIÈRE-PLAN DU TITRE (ZOOM EFFECT) */}
+        <div className="absolute left-0 top-0 w-full md:w-[60%] h-full z-0 opacity-10 md:opacity-20 pointer-events-none">
+          <motion.div
+            initial={{ scale: 1 }}
+            animate={{ scale: 1.15 }}
+            transition={{ 
+              duration: 20, 
+              repeat: Infinity, 
+              repeatType: "reverse", 
+              ease: "linear" 
+            }}
+            className="relative w-full h-full grayscale"
+          >
+            <Image 
+              src="/images/justice_fig.jpg" 
+              alt="" 
+              fill 
+              className="object-cover"
+              priority 
+            />
+          </motion.div>
+          {/* Dégradé pour fondre l'image dans le beige du site */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FBFBFB]/0 via-[#FBFBFB]/50 to-[#FBFBFB]" />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-20 items-center w-full max-w-7xl mx-auto relative z-10">
+          
+          <motion.div 
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1 }}
+          >
+            <span className="text-amber-700 font-bold tracking-[0.6em] text-[10px] uppercase block mb-8">Barreau de Tunis • Established 2003</span>
+            <h1 className="text-6xl md:text-8xl font-serif text-[#0F172A] leading-[0.9] mb-10">
+              Défendre <br/> l'essentiel. <br/>
+              <span className="italic font-light text-slate-400/60">Assurer l'avenir.</span>
+            </h1>
+            <p className="text-slate-500 text-lg max-w-md font-light leading-relaxed mb-12 border-l border-amber-700/20 pl-8 bg-[#FBFBFB]/40 backdrop-blur-sm md:bg-transparent">
+              Cabinet d'excellence dédié au droit des affaires. Nous transformons les défis complexes en leviers stratégiques.
             </p>
-            <Link href="/qui-sommes-nous" className="text-xs uppercase tracking-widest font-bold border-b-2 border-black pb-2 hover:text-gray-400 hover:border-gray-400 transition-all">
-              Découvrir l'équipe
-            </Link>
-          </div>
-          <div className="w-full md:w-1/2 h-[400px] relative">
-            <Image src="/images/equipe-group.jpg" alt="Bureau" fill className="object-cover rounded-sm shadow-xl" />
-          </div>
+            <div className="flex flex-wrap gap-8">
+              <Link href="/contact" className="bg-[#0F172A] text-white px-12 py-6 text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-amber-800 transition-all shadow-2xl">
+                Consultation
+              </Link>
+              <Link href="/services" className="group flex items-center gap-4 text-[10px] uppercase tracking-[0.3em] font-bold text-[#0F172A]">
+                <span>Expertises</span>
+                <div className="h-[1px] w-8 bg-amber-700 group-hover:w-16 transition-all" />
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* IMAGE SECONDAIRE (À DROITE) */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.5 }}
+            className="relative h-[70vh] w-full hidden md:block grayscale hover:grayscale-0 transition-all duration-1000 shadow-2xl overflow-hidden group"
+          >
+            <Image src="/images/justice_fig2.jpg" alt="Heritage" fill className="object-cover transition-transform duration-[3s] group-hover:scale-110" />
+            <div className="absolute inset-0 border-[20px] border-white/10" />
+          </motion.div>
         </div>
       </section>
 
-      {/* 3. PREVIEW : SERVICES (Mise à jour avec tes vrais noms d'images) */}
-<section className="py-20 bg-gray-50 px-6">
-  <div className="max-w-7xl mx-auto">
-    <div className="text-center mb-16">
-      <h2 className="text-2xl font-serif uppercase tracking-widest">Nos Domaines</h2>
-    </div>
-    
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {/* On utilise les noms exacts que tu as définis dans ta page Services */}
-      {[
-        { name: 'Résidentiel', img: '/images/cat-res.jpg' },
-        { name: 'Bureaux', img: '/images/cat-off.webp' },
-        { name: 'Commercial', img: '/images/cat-com.jpg' },
-        { name: 'Industriel', img: '/images/cat-ind.webp' }
-      ].map((cat, i) => (
-        <Link href="/services" key={i} className="group relative h-80 overflow-hidden">
-          <Image 
-            src={cat.img} 
-            alt={cat.name} 
-            fill 
-            className="object-cover transition-transform duration-700 group-hover:scale-110" 
-          />
-          <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors" />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-white text-[10px] uppercase tracking-[0.3em] font-bold border border-white/40 px-6 py-2">
-              {cat.name}
-            </span>
-          </div>
-        </Link>
-      ))}
-    </div>
-  </div>
-</section>
-
-      {/* 4. PREVIEW : BLOG (Last Articles) */}
-      <section className="py-20 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end mb-12">
-          <div>
-            <h2 className="text-3xl font-serif uppercase tracking-wider">Dernières Pensées</h2>
-            <div className="h-1 w-12 bg-black mt-4" />
-          </div>
-          <Link href="/Blog" className="hidden md:block text-[10px] uppercase tracking-widest font-bold text-gray-400 hover:text-black">
-            Voir tout le journal →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {[1, 2].map((id) => (
-            <div key={id} className="space-y-4">
-              <div className="relative h-64 w-full bg-gray-100">
-                <Image src={`/images/blog${id}.jpg`} alt="Blog" fill className="object-cover grayscale hover:grayscale-0 transition-all" />
-              </div>
-              <h4 className="text-lg font-serif">Projet de rénovation durable à Tunis</h4>
-              <p className="text-sm text-gray-500 line-clamp-2">Comment nous avons intégré des matériaux locaux dans ce projet...</p>
-            </div>
+      {/* STATS SECTION */}
+      <section className="py-32 bg-[#0F172A] relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 md:px-20 grid grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
+          {[
+            { n: "22", t: "Ans de Barreau" },
+            { n: "1.2k+", t: "Dossiers Plaidés" },
+            { n: "98%", t: "Taux de Réussite" },
+            { n: "14", t: "Avocats Associés" }
+          ].map((stat, i) => (
+            <motion.div 
+              key={i}
+              whileInView={{ opacity: [0, 1], y: [20, 0] }}
+              className="space-y-4"
+            >
+              <div className="text-5xl font-serif text-amber-600">{stat.n}</div>
+              <div className="text-[8px] uppercase tracking-[0.4em] text-slate-400 font-bold leading-relaxed">{stat.t}</div>
+              <div className="h-px w-8 bg-white/10" />
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* 5. CTA : CONTACT QUICK LINK */}
-      <section className="py-20 bg-black text-white text-center px-6">
-        <h2 className="text-2xl md:text-4xl font-serif mb-10 tracking-wide">Prêt à donner vie à votre projet ?</h2>
-        <Link href="/contact" className="inline-block border border-white/30 px-10 py-4 hover:bg-white hover:text-black transition-all uppercase text-[10px] tracking-[0.4em]">
-          Prendre Rendez-vous
-        </Link>
+      {/* PHILOSOPHIE SECTION */}
+      <section className="py-40 px-6 md:px-20 bg-white relative">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-12 gap-20 items-center">
+          <div className="md:col-span-5 h-[600px] relative shadow-2xl grayscale">
+             <Image src="/images/Amal_Clooney_AVOCAT.jpg" alt="Expertise" fill className="object-cover" />
+             <div className="absolute -bottom-10 -right-10 bg-amber-700 w-40 h-40 flex items-center justify-center p-8 text-white">
+                <p className="text-[10px] uppercase tracking-widest font-bold leading-tight">L'excellence comme seul standard.</p>
+             </div>
+          </div>
+          
+          <div className="md:col-span-7 space-y-12">
+            <span className="text-amber-700 font-bold tracking-[0.5em] text-[10px] uppercase block">Notre Philosophie</span>
+            <h2 className="text-5xl md:text-7xl font-serif text-[#0F172A] leading-tight">Une vision moderne du droit, ancrée dans la tradition.</h2>
+            <p className="text-slate-500 font-light text-xl leading-relaxed italic border-l-2 border-slate-100 pl-10">
+              "La loi n'est pas une contrainte, c'est l'architecture qui permet à vos ambitions de s'élever en toute sécurité."
+            </p>
+            <Link href="/qui-sommes-nous" className="inline-block border-b border-amber-700 pb-2 text-[10px] uppercase tracking-[0.4em] font-bold text-[#0F172A] hover:text-amber-700 transition-colors">
+              Découvrir nos valeurs
+            </Link>
+          </div>
+        </div>
       </section>
     </main>
   );

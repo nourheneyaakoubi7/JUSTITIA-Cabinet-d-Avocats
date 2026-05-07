@@ -1,28 +1,19 @@
-// src/app/layout.tsx
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
-  title: "Architecte | Portfolio",
-  description: "Agence d'architecture moderne",
+  title: "Cabinet d'Avocats Associés | Prestige & Expertise",
+  description: "Défense de vos intérêts et conseil juridique de haut niveau à Tunis.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className="scroll-smooth">
-      {/* overflow-x-hidden empêche le scroll horizontal indésirable sur téléphone */}
-      <body className="antialiased overflow-x-hidden w-full bg-white text-black">
+      <body className="antialiased overflow-x-hidden w-full bg-white text-[#0F172A]">
         <Navbar />
-        {/* Le contenu principal s'adaptera maintenant à la largeur de l'écran */}
-        <main className="w-full">
-          {children}
-        </main>
+        {children}
         <Footer />
       </body>
     </html>
